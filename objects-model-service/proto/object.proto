@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package object;
+option go_package = "objects-model/proto";
+
+service ObjectService {
+    rpc GetObject (GetObjectRequest) returns (Object);
+    rpc GetObjectValues (GetObjectValuesRequest) returns (ObjectValuesResponse);
+    rpc GetAllObjects (Empty) returns (ObjectsList);
+}
+
+message GetObjectRequest {
+    string uuid = 1;
+}
+
+message GetObjectValuesRequest {
+    string object_uuid = 1;
+}
+
+message Object {
+    string uuid = 1;
+    string name = 2;
+}
+
+message Property {
+    string uuid = 1;
+    string type = 2;
+    string name = 3;
+}
+
+message ValueProperty {
+    string uuid = 1;
+    string object_uuid = 2;
+    string property_uuid = 3;
+    bytes data = 4;
+    Property property = 5;
+}
+
+message ObjectValuesResponse {
+    repeated ValueProperty values = 1;
+}
+
+message Empty {}
+
+message ObjectsList {
+    repeated Object objects = 1;
+}
+
+
